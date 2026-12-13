@@ -11,11 +11,11 @@ def parse_env(text: str) -> dict[str, str]:
         if line.startswith("export "):
             line = line[len("export ") :].strip()
         if "=" not in line:
-            raise ValueError(f"缺少等号: {line}")
+            raise ValueError(f"missing '=': {line}")
         key, value = line.split("=", 1)
         key = key.strip()
         if not key or any(ch.isspace() for ch in key):
-            raise ValueError(f"键不合法: {key}")
+            raise ValueError(f"invalid key: {key}")
         out[key] = _unquote(value.strip())
     return out
 
@@ -25,7 +25,7 @@ def overlay_env(base: dict[str, str], extra: dict[str, str]) -> dict[str, str]:
     merged.update(extra)
     for key in merged:
         if not key or any(ch.isspace() for ch in key):
-            raise ValueError(f"键不合法: {key}")
+            raise ValueError(f"invalid key: {key}")
     return merged
 
 
@@ -80,7 +80,7 @@ def emit_env(data: dict[str, str]) -> str:
     lines = []
     for key, value in data.items():
         if not key or any(ch.isspace() for ch in key):
-            raise ValueError(f"键不合法: {key}")
+            raise ValueError(f"invalid key: {key}")
         lines.append(f"{key}={_quote(value)}")
     return "\n".join(lines) + ("\n" if lines else "")
 
