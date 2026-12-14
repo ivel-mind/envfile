@@ -102,3 +102,6 @@ def shared_count(left: dict[str, str], right: dict[str, str]) -> int:
 
 def only_left_count(left: dict[str, str], right: dict[str, str]) -> int:
     return len(only_left(left, right))
+
+def only_right_count(left: dict[str, str], right: dict[str, str]) -> int:
+    return len(only_right(left, right))
