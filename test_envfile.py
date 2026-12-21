@@ -1,6 +1,6 @@
 import unittest
 
-from envfile import blank_count, blank_keys, changed_keys, emit_env, filled_count, filled_keys, key_count, only_left, only_right, overlay_env, parse_env, shared_keys, without_keys, shared_count, only_left_count, only_right_count
+from envfile import blank_count, blank_keys, changed_keys, emit_env, filled_count, filled_keys, key_count, only_left, only_right, overlay_env, parse_env, shared_keys, without_keys, shared_count, only_left_count, only_right_count, all_filled
 
 
 class EnvfileTest(unittest.TestCase):
@@ -42,6 +42,9 @@ class EnvfileTest(unittest.TestCase):
         self.assertEqual(only_left_count({"A": "1", "B": "2"}, {"A": "9"}), 1)
 
         self.assertEqual(only_right_count({"A": "1"}, {"A": "9", "B": "2"}), 1)
+
+        self.assertTrue(all_filled({"A": "1"}))
+        self.assertFalse(all_filled({"A": ""}))
 
 if __name__ == "__main__":
     unittest.main()
