@@ -108,3 +108,6 @@ def only_right_count(left: dict[str, str], right: dict[str, str]) -> int:
 
 def all_filled(data: dict[str, str]) -> bool:
     return bool(data) and blank_count(data) == 0
+
+def all_blank(data: dict[str, str]) -> bool:
+    return bool(data) and filled_count(data) == 0
