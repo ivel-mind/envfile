@@ -111,3 +111,6 @@ def all_filled(data: dict[str, str]) -> bool:
 
 def all_blank(data: dict[str, str]) -> bool:
     return bool(data) and filled_count(data) == 0
+
+def has_changes(before: dict[str, str], after: dict[str, str]) -> bool:
+    return len(changed_keys(before, after)) > 0
